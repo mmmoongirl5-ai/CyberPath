@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyberPath – cybersecurity roadmap tracker</title>
+<meta name="claude:search" content="A private cybersecurity learning tracker. Six locked phases (foundations, web security, blue team, red team, app security, specialization) with topic checklists, resources, quizzes and built-in CTF challenges. Logs daily study minutes, streaks and overall progress. Looks like a dark dashboard; similar to a roadmap.sh or TryHackMe path tracker.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B12;--p:#0F1621;--p2:#162033;--ln:#243049;--fg:#EEF2F9;--mu:#93A3BD;--am:#FFB224;--cy:#4CC9F0;--ok:#5BE3A8;--bad:#FF6B7A;--f:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark;background:#070B12;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 var(--f);padding:24px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.03em}h2,h3{margin:0}
+.sub{color:var(--mu);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st{background:var(--p);border:1px solid var(--ln);border-radius:20px;padding:16px 18px}
+.st b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}.st span{color:var(--mu);font-size:14px}
+.bar{height:10px;background:var(--p2);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--am);border-radius:99px;transition:width .4s}
+.g{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.nav{display:flex;flex-direction:column;gap:10px}
+.ph{all:unset;box-sizing:border-box;cursor:pointer;background:var(--p);border:1.5px solid var(--ln);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ph[aria-current=true]{border-color:var(--am);background:var(--p2)}.ph.lk{opacity:.5}
+.ph .n{width:38px;height:38px;border-radius:50%;background:var(--p2);display:grid;place-items:center;font-weight:800;flex:none}
+.ph.dn .n{background:var(--ok);color:#06241a}.ph b{display:block;font-size:16px}.ph small{color:var(--mu);font-size:13px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:26px;padding:24px}
+.step{margin-top:22px}.step h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.tag{font-size:13px;font-weight:700;background:var(--p2);border:1px solid var(--ln);border-radius:99px;padding:3px 12px;color:var(--mu)}
+.tag.am{background:var(--am);color:#2a1c00;border-color:var(--am)}
+.tp{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:14px;cursor:pointer}.tp:hover{background:var(--p2)}
+.tp input{width:22px;height:22px;accent-color:var(--am);flex:none;margin-top:2px}.tp.on span{color:var(--mu);text-decoration:line-through}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.res a{color:var(--cy);border:1.5px solid var(--ln);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:14px;font-weight:600}.res a:hover{border-color:var(--cy)}
+.q{margin:14px 0}.q p{margin:0 0 8px;font-weight:700}.q label{display:block;padding:10px 14px;border:1.5px solid var(--ln);border-radius:14px;margin-bottom:6px;cursor:pointer}.q label:has(input:checked){border-color:var(--am);background:var(--p2)}.q input{accent-color:var(--am);margin-right:8px}
+pre{background:#05080E;border:1px solid var(--ln);border-radius:14px;padding:14px;overflow-x:auto;white-space:pre-wrap;font:500 14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--cy)}
+input[type=text],input[type=number],select{font:inherit;color:var(--fg);background:var(--p2);border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px;min-width:0}
+.btn{font:700 16px var(--f);background:var(--am);color:#2a1c00;border:0;border-radius:14px;padding:12px 22px;cursor:pointer}.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:10px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu)}
+.lock{text-align:center;padding:40px 10px;color:var(--mu)}.lock b{display:block;font-size:44px}
+.ch{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:14px}.ch div{flex:1;background:var(--p2);border-radius:6px;position:relative;height:100%}.ch i{position:absolute;bottom:0;left:0;right:0;background:var(--cy);border-radius:6px}.ch div.t i{background:var(--am)}
+.rw{background:var(--p2);border:1.5px solid var(--am);border-radius:20px;padding:18px 20px}.rw p{margin:8px 0 0;color:var(--mu)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media(max-width:820px){.g{grid-template-columns:1fr}.nav{flex-direction:row;overflow-x:auto;padding-bottom:6px}.ph{min-width:230px}.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div><h1>CyberPath</h1><p class="sub">Your private cybersecurity roadmap · about 10 months at 2 hours a day</p></div>
+  <div class="stats" id="stats"></div>
+  <div class="card"><h2 style="font-size:18px">Log today’s study</h2>
+    <div class="row" style="margin-top:12px"><select id="lp"></select><input id="lm" type="number" min="5" step="5" value="60" aria-label="Minutes" style="width:110px"><span class="mu">minutes</span><button class="btn" id="lb">Add</button></div>
+    <div class="ch" id="ch"></div><div class="mu" style="font-size:13px;margin-top:6px">Last 14 days · full bar = 2 h goal</div>
+    <details style="margin-top:14px"><summary class="mu" style="cursor:pointer">Backup and restore progress</summary><div style="margin-top:10px"><textarea id="bk" rows="3" placeholder="Your backup code appears here. To restore, paste a backup code here." style="width:100%;font:500 13px ui-monospace,Menlo,Consolas,monospace;color:var(--fg);background:var(--p2);border:1.5px solid var(--ln);border-radius:14px;padding:12px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="bx">Create backup</button><button class="btn" id="br" style="background:var(--p2);color:var(--fg)">Restore</button></div><div class="msg mu" id="bm"></div></div></details>
+  </div>
+  <div class="g"><div class="nav" id="nav"></div><div class="card" id="main"></div></div>
+</div>
+<script>
+var P=[
+{id:"f",n:"Foundations",w:8,d:"1 h networking + Linux, 1 h Python/bash",
+t:["Networking: OSI and TCP/IP, IP addressing, subnetting, DNS, ports","HTTP, TLS/HTTPS, ARP, DHCP, NAT, firewalls","Wireshark: read a packet capture","Linux command line, permissions, processes, services","Bash scripting basics","Python: files, requests, sockets, regex","Windows basics: users, registry, services, PowerShell","Security basics: CIA triad, hashing vs encryption, authentication","Start a notes repo on GitHub and write up everything you learn"],
+r:[["TryHackMe Pre-Security","https://tryhackme.com"],["OverTheWire Bandit","https://overthewire.org/wargames/bandit/"],["Professor Messer Network+","https://www.professormesser.com"],["Linux Journey","https://linuxjourney.com"],["Automate the Boring Stuff","https://automatetheboringstuff.com"]],
+q:[{q:"Which port does HTTPS use by default?",o:["80","443","22","53"],a:1},{q:"Which command lists files with their permissions?",o:["cd","ping","ls -l","top"],a:2}],
+c:{t:"Intercepted message",x:"synt{yvahk_vf_ubzr}\n\nThis is a Caesar cipher with a shift of 13. Decode it and submit the flag.",a:["flag{linux_is_home}"],h:"ROT13: each letter moves 13 places. s becomes f."}},
+{id:"w",n:"Web security",w:8,d:"1 h PortSwigger labs, 1 h reading and notes",
+t:["HTTP deep dive: methods, cookies, sessions, CORS","Burp Suite: proxy, repeater, intruder","SQL injection","Cross-site scripting: reflected, stored, DOM","CSRF and SameSite cookies","Authentication flaws and JWT","Access control: IDOR and privilege escalation","SSRF, file upload, path traversal","OWASP Top 10 end to end","Write 3 practice vulnerability reports"],
+r:[["PortSwigger Web Security Academy","https://portswigger.net/web-security"],["OWASP Juice Shop","https://owasp.org/www-project-juice-shop/"],["HTB Academy","https://academy.hackthebox.com"],["PentesterLab","https://pentesterlab.com"]],
+q:[{q:"What is the strongest defense against SQL injection?",o:["Blocking quote characters","Parameterized queries","Hiding error messages","Longer passwords"],a:1},{q:"IDOR is a failure of which control?",o:["Input length","TLS settings","Access control","DNS"],a:2}],
+c:{t:"Break the login",x:"SELECT * FROM users WHERE name='$u' AND pw='$p'\n\nType the username that logs you in as admin without knowing the password (comment out the rest of the query).",a:["admin'--","admin' --","admin'#"],h:"In SQL, -- starts a comment."}},
+{id:"b",n:"Blue team",w:6,d:"1 h SOC labs, 1 h logs and detection",
+t:["SOC workflow and the incident response lifecycle","Windows event logs and Linux auth logs","SIEM basics: Splunk or ELK queries","MITRE ATT&CK mapping","Phishing email analysis","Malware triage basics: strings and sandboxes","Network monitoring with Zeek and Suricata","Endpoint detection and threat hunting","Write detection rules with Sigma"],
+r:[["TryHackMe SOC Level 1","https://tryhackme.com"],["LetsDefend","https://letsdefend.io"],["CyberDefenders","https://cyberdefenders.org"],["Blue Team Labs Online","https://blueteamlabs.online"],["MITRE ATT&CK","https://attack.mitre.org"]],
+q:[{q:"What does a technique in MITRE ATT&CK describe?",o:["Who the attacker is","How an adversary reaches a goal","A firewall rule","A software patch"],a:1},{q:"Windows event ID 4625 means:",o:["Successful logon","Process creation","Service installed","Failed logon"],a:3}],
+c:{t:"Who got in?",x:"203.0.113.7 FAIL admin\n198.51.100.2 OK alice\n203.0.113.7 FAIL root\n203.0.113.7 FAIL admin\n192.0.2.44 FAIL bob\n203.0.113.7 OK admin\n\nWhich IP brute-forced and then logged in? Submit the IP.",a:["203.0.113.7"],h:"Look for repeated failures followed by a success."}},
+{id:"r",n:"Red team",w:8,d:"1 h hands-on boxes, 1 h theory and writeups",
+t:["Recon: nmap, subdomains, OSINT","Vulnerability scanning and exploit research","Metasploit and manual exploitation","Linux privilege escalation","Windows privilege escalation","Active Directory: Kerberoasting, BloodHound","Password attacks: hashcat and hydra","Pivoting and tunneling","Write a full pentest report"],
+r:[["Hack The Box","https://www.hackthebox.com"],["TryHackMe Offensive Pentesting","https://tryhackme.com"],["TCM Practical Ethical Hacking","https://academy.tcm-security.com"],["HackTricks","https://book.hacktricks.xyz"],["VulnHub","https://www.vulnhub.com"]],
+q:[{q:"What does nmap -sV do?",o:["Ping sweep","Service version detection","UDP scan","Hide your IP"],a:1},{q:"Kerberoasting targets:",o:["DNS records","VPN keys","BIOS passwords","Service account tickets"],a:3}],
+c:{t:"Hidden port",x:"A service is hiding on a high port. Which nmap flag scans all 65535 ports? Submit the flag.",a:["-p-"],h:"It is the short form of -p 1-65535."}},
+{id:"a",n:"App security",w:5,d:"1 h code review and tools, 1 h reading",
+t:["Secure SDLC and threat modeling with STRIDE","OWASP ASVS and Top 10 at code level","Secure code review in Python and JavaScript","SAST, DAST, SCA: Semgrep, ZAP, dependency scanning","Secrets, crypto misuse, input validation","API security: OWASP API Top 10","Container and CI/CD security","Read a real CVE patch and explain the fix"],
+r:[["OWASP Cheat Sheets","https://cheatsheetseries.owasp.org"],["Semgrep Academy","https://semgrep.dev/academy"],["Snyk Learn","https://learn.snyk.io"],["OWASP WebGoat","https://owasp.org/www-project-webgoat/"]],
+q:[{q:"STRIDE is used for:",o:["Load testing","Threat modeling","Password hashing","Logging"],a:1},{q:"A hardcoded API key in a repo is:",o:["Fine in private repos","A TLS issue","A secrets management flaw","A CSS issue"],a:2}],
+c:{t:"Review this code",x:"import os\nos.system(\"ping \" + host)\n\nName the vulnerability (two words).",a:["command injection"],h:"The user controls part of a shell command."}},
+{id:"s",n:"Specialize and get hired",w:6,d:"1 h specialty depth, 1 h career work",
+t:["Pick one specialty: pentest, SOC, AppSec or cloud","Cloud security basics: AWS IAM and S3","Certification plan: Security+, then eJPT/PNPT or BTL1/CySA+","GitHub portfolio with 10 writeups","Resume, LinkedIn, 20 job applications","Mock interviews"],
+r:[["roadmap.sh cyber security","https://roadmap.sh/cyber-security"],["CompTIA Security+","https://www.comptia.org"],["AWS Skill Builder","https://skillbuilder.aws"],["TCM PNPT","https://certifications.tcm-security.com"]],
+q:[{q:"What is the sustainable order?",o:["Collect every cert","Fundamentals, then a specialty","Skip writeups","Avoid labs"],a:1},{q:"Best proof of skill for employers?",o:["Public writeups and projects","A list of tools","Badge screenshots only","Nothing"],a:0}],
+c:{t:"Final flag",x:"666c61677b6b6565705f6275696c64696e677d\n\nThis is hexadecimal. Decode it.",a:["flag{keep_building}"],h:"Each pair of hex digits is one ASCII character."}}
+];
+var R={f:{t:"Mr. Robot, Season 1 Episode 1",y:"TV series",d:"The hacker drama you mentioned. After 8 weeks of networking and Linux, you will understand more of it than most viewers."},w:{t:"Snowden (2016)",y:"Film",d:"The story of the NSA leaks. A good watch after learning how web attacks and data theft really work."},b:{t:"The Imitation Game (2014)",y:"Film",d:"Breaking Enigma was the first great defender-versus-attacker race, and the root of log analysis and detection work."},r:{t:"Sneakers (1992)",y:"Film",d:"A team of professional penetration testers takes a job that goes wrong. A classic of the red team world."},a:{t:"Zero Days (2016)",y:"Documentary",d:"The story of Stuxnet, the malware that wrecked machines. A lesson in why secure code and supply chains matter."},s:{t:"Ghost in the Shell (1995)",y:"Animated film",d:"A cyberpunk anime classic for finishing the whole roadmap. Pick your specialty and enjoy the finale."}};
+var K="cyberpath-v1",S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+S.w=S.w||{};S.d=S.d||{};S.q=S.q||{};S.c=S.c||{};S.l=S.l||{};
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function dk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mins(k){var o=S.l[k]||{},s=0;for(var p in o)s+=o[p];return s}
+function td(p){return p.t.every(function(_,i){return S.d[p.id+i]})}
+function pd(p){return td(p)&&S.q[p.id]&&S.c[p.id]}
+function un(i){return i==0||pd(P[i-1])}
+var sel=0;for(var i=0;i<P.length;i++){if(un(i)&&!pd(P[i])){sel=i;break}}
+var sh={};
+function shuf(p,qi){var k=p.id+qi;if(!sh[k]){sh[k]=p.q[qi].o.map(function(t,j){return[t,j==p.q[qi].a]}).sort(function(){return Math.random()-.5})}return sh[k]}
+function streak(){var d=new Date(),n=0;if(!mins(dk(d)))d.setDate(d.getDate()-1);while(mins(dk(d))>0){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){var tot=0,dn=0;P.forEach(function(p){tot+=p.t.length+2;p.t.forEach(function(_,i){if(S.d[p.id+i])dn++});if(S.q[p.id])dn++;if(S.c[p.id])dn++});
+var all=0;for(var k in S.l)all+=mins(k);var pc=Math.round(dn/tot*100),w=P.reduce(function(a,p){return a+p.w},0);
+$("stats").innerHTML='<div class="st"><b>'+pc+'%</b><span>Overall progress</span><div class="bar"><i style="width:'+pc+'%"></i></div></div><div class="st"><b>'+streak()+' d</b><span>Study streak</span></div><div class="st"><b>'+mins(dk(new Date()))+' / 120</b><span>Minutes today</span></div><div class="st"><b>'+Math.round(all/6)/10+' h</b><span>Total studied</span></div><div class="st"><b>~'+Math.round(w/4.3*10)/10+' mo</b><span>Plan length</span></div>';
+var h="";for(var j=13;j>=0;j--){var d=new Date();d.setDate(d.getDate()-j);var m=mins(dk(d));h+='<div class="'+(j==0?"t":"")+'" title="'+dk(d)+': '+m+' min"><i style="height:'+Math.min(100,m/1.2)+'%"></i></div>'}$("ch").innerHTML=h}
+function nav(){$("nav").innerHTML=P.map(function(p,i){var l=!un(i),d=pd(p);return'<button class="ph '+(l?"lk ":"")+(d?"dn":"")+'" data-i="'+i+'" aria-current="'+(i==sel)+'"><span class="n">'+(d?"✓":l?"🔒":i+1)+'</span><span><b>'+p.n+'</b><small>'+p.w+' weeks · '+p.d.split(",")[0].split(" ")[0]+' '+"2 h/day"+'</small></span></button>'}).join("");
+$("lp").innerHTML=P.map(function(p,i){return un(i)?'<option value="'+p.id+'">'+p.n+'</option>':""}).join("")}
+function main(){var p=P[sel],m=$("main");
+if(!un(sel)){m.innerHTML='<div class="lock"><b>🔒</b>Finish “'+P[sel-1].n+'” (topics, quiz and CTF) to unlock this phase.</div>';return}
+var h='<h2 style="font-size:26px;letter-spacing:-.02em">'+(sel+1)+'. '+p.n+'</h2><p class="sub">'+p.w+' weeks · 2 h/day · '+p.d+'</p>';
+h+='<div class="step"><h3><span class="tag am">Step 1</span>Learn</h3>'+p.t.map(function(t,i){var o=S.d[p.id+i];return'<label class="tp '+(o?"on":"")+'"><input type="checkbox" data-t="'+i+'" '+(o?"checked":"")+'><span>'+t+'</span></label>'}).join("")+'<div class="res">'+p.r.map(function(r){return'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a>'}).join("")+'</div></div>';
+h+='<div class="step"><h3><span class="tag '+(S.q[p.id]?"":"am")+'">Step 2</span>Quiz '+(S.q[p.id]?'<span class="ok">passed ✓</span>':"")+'</h3>';
+if(!td(p))h+='<p class="mu">Check every topic above to unlock the quiz.</p>';
+else if(S.q[p.id])h+='<p class="mu">Great work. Move on to the CTF.</p>';
+else h+=p.q.map(function(q,qi){return'<div class="q"><p>'+q.q+'</p>'+shuf(p,qi).map(function(o){return'<label><input type="radio" name="q'+qi+'" value="'+(o[1]?1:0)+'">'+o[0]+'</label>'}).join("")+'</div>'}).join("")+'<button class="btn" id="qb">Check answers</button><div class="msg" id="qm"></div>';
+h+='</div><div class="step"><h3><span class="tag '+(S.c[p.id]?"":"am")+'">Step 3</span>CTF: '+p.c.t+' '+(S.c[p.id]?'<span class="ok">captured ✓</span>':"")+'</h3>';
+if(!S.q[p.id])h+='<p class="mu">Pass the quiz to unlock the challenge.</p>';
+else{h+='<pre>'+p.c.x+'</pre>';if(!S.c[p.id])h+='<div class="row"><input type="text" id="ci" placeholder="Your answer or flag" autocomplete="off" style="flex:1"><button class="btn" id="cb">Submit</button></div><div class="msg" id="cm"></div><p class="mu" style="font-size:14px">Hint: '+p.c.h+'</p>'}
+h+='</div>';var rw=R[p.id];h+='<div class="step"><h3><span class="tag '+(pd(p)?"":"am")+'">Reward</span>Movie night '+(S.w[p.id]?'<span class="ok">watched ✓</span>':"")+'</h3>';
+if(!pd(p))h+='<p class="mu">🔒 Finish the topics, quiz and CTF to unlock your reward.</p>';
+else h+='<div class="rw"><b>🎬 '+rw.t+'</b> <span class="mu">· '+rw.y+'</span><p>'+rw.d+'</p><div class="res"><a href="https://www.justwatch.com/search?q='+encodeURIComponent(rw.t.split(",")[0].split(" (")[0])+'" target="_blank" rel="noopener">Where to watch (legal)</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(rw.t.split(",")[0].split(" (")[0]+" trailer")+'" target="_blank" rel="noopener">Trailer</a></div><label class="tp"><input type="checkbox" data-w="1" '+(S.w[p.id]?"checked":"")+'><span>I watched it</span></label></div>';
+m.innerHTML=h+'</div>'}
+function all(){stats();nav();main()}
+document.addEventListener("click",function(e){var t=e.target,b=t.closest&&t.closest(".ph");
+if(b){sel=+b.dataset.i;nav();main();return}
+var p=P[sel];
+if(t.id=="qb"){var ok=0;p.q.forEach(function(_,i){var r=document.querySelector('input[name=q'+i+']:checked');if(r&&r.value=="1")ok++});
+if(ok==p.q.length){S.q[p.id]=1;sv();all()}else{$("qm").className="msg bad";$("qm").textContent=ok+" of "+p.q.length+" correct. Review the topics and try again."}}
+if(t.id=="cb"){var v=$("ci").value.trim().toLowerCase().replace(/\s+/g," ");
+if(v&&p.c.a.some(function(a){return v.indexOf(a)>-1})){S.c[p.id]=1;sv();all()}else{$("cm").className="msg bad";$("cm").textContent="Not quite. Try again or use the hint."}}
+if(t.id=="lb"){var m=Math.max(0,parseInt($("lm").value,10)||0);if(m){var k=dk(new Date());S.l[k]=S.l[k]||{};var id=$("lp").value;S.l[k][id]=(S.l[k][id]||0)+m;sv();stats()}}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.w!==undefined){S.w[P[sel].id]=t.checked?1:0;sv();main();return}if(t.dataset&&t.dataset.t!==undefined){S.d[P[sel].id+t.dataset.t]=t.checked?1:0;sv();all()}});
+$("bx").onclick=function(){var b=$("bk");b.value=JSON.stringify(S);b.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("bm").textContent=ok?"Backup copied. Paste it into a note or a message to yourself.":"Select all the text above and copy it somewhere safe."};
+$("br").onclick=function(){try{var o=JSON.parse($("bk").value);if(!o||typeof o!=="object"||!o.d)throw 0;S=o;S.d=S.d||{};S.q=S.q||{};S.c=S.c||{};S.l=S.l||{};S.w=S.w||{};sv();all();$("bm").textContent="Progress restored."}catch(e){$("bm").textContent="That code isn’t valid. Paste the full backup text and try again."}};
+all();
+</script>
+</body>
+</html>
